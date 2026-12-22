@@ -1,6 +1,4 @@
-
-{ inputs, ... }:
-
+{ inputs, pkgs, ... }:
 
 {
   # Keep GNOME available as a fallback.
@@ -12,6 +10,20 @@
     enable = true;
     withUWSM = true;
     xwayland.enable = true;
+  };
+
+  xdg.portal = {
+    enable = true;
+
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-hyprland
+      xdg-desktop-portal-gtk
+    ];
+
+    configPackages = with pkgs; [
+      xdg-desktop-portal-hyprland
+      xdg-desktop-portal-gtk
+    ];
   };
 
   # Noctalia binary cache.
@@ -31,4 +43,3 @@
     "modesetting"
   ];
 }
-

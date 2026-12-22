@@ -6,15 +6,15 @@
     # Feature imports
     ../../modules/shell
     ../../modules/desktop
+    ../../modules/file-management
+    ../../modules/terminal
 
     # Future categories:
-    # ../../modules/terminal
-    # ../../modules/development
+    ../../modules/development
     # ../../modules/productivity
     # ../../modules/media
     # ../../modules/communication
     # ../../modules/remote-work
-    # ../../modules/file-management
     # ../../modules/utilities
   ];
 
@@ -30,14 +30,14 @@
   features = {
     shell.enable = true;
     desktop.enable = true;
+    fileManagement.enable = true;
+    terminal.enable = true;
 
-    terminal.enable = false;
-    development.enable = false;
+    development.enable = true;
     productivity.enable = false;
     media.enable = false;
     communication.enable = false;
     remoteWork.enable = false;
-    fileManagement.enable = false;
     utilities.enable = false;
   };
 }
