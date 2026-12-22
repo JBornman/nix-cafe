@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   config = lib.mkIf config.features.development.enable {
     programs.vscode = {
@@ -17,8 +22,26 @@
             "editor.defaultFormatter" = "jnoortheen.nix-ide";
           };
 
+          "nix.enableLanguageServer" = true;
           "nix.serverPath" = "nixd";
-          "nix.formatterPath" = "nixfmt";
+
+          "nix.serverSettings" = {
+            nixd = {
+              formatting = {
+                command = [ "nixfmt" ];
+              };
+
+              options = {
+                nixos = {
+                  expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.ristretto.options";
+                };
+
+                home-manager = {
+                  expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.ristretto.options.home-manager.users.type.getSubOptions []";
+                };
+              };
+            };
+          };
         };
       };
     };

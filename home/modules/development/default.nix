@@ -3,7 +3,7 @@
   imports = [
     ./git.nix
     ./nix.nix
-    ./neovim.nix
+    ./neovim
     ./vscode.nix
   ];
 }

@@ -1,4 +1,3 @@
-
 { pkgs, ... }:
 
 {
@@ -21,6 +20,11 @@
     variant = "";
   };
 
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
+
   services.printing.enable = true;
 
   services.pulseaudio.enable = false;
@@ -36,7 +40,10 @@
   users.users.jbornman = {
     isNormalUser = true;
     description = "jbornman";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
   };
 
   programs.firefox.enable = true;
